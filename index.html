@@ -1,0 +1,79 @@
+<!DOCTYPE html> 
+<html lang="pt-BR"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"> 
+    <title>Madeira e Cia Ltda</title> 
+    <style>
+        body {
+            margin-top: 100px;
+            margin-left: 300px;
+            margin-right: 300px;
+            padding-inline: 10px;
+            border-radius: 15px;      /* Deixa os cantos arredondados */
+            padding: 40px;
+            background-image: url('img/madeira.jpg'); /* coloca imagem no fundo */
+            background-size: cover; /* faz a imagem cobrir toda a tela */
+            background-repeat: no-repeat; /* evita que a imagem se repita */
+            
+            
+        }
+        .caixa h1{
+            color: #5C4033;
+            font-size: 40px;
+            font-family: Georgia, serif;
+        }
+
+        .caixa p{
+            color: #8B5E3C;
+            font-size: 22px;
+            font-family: Georgia, serif;}
+        
+        .caixa {
+            background-color: #fdf4f4;
+            margin-left: 16px;
+            margin-right: 16px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head> 
+<body> 
+    <div class="caixa w3-card-4 w3-light-grey w3-text-brown w3-center"> 
+        <h1>MADEIRA & CIA LTDA</h1> 
+        <h2>Bem-vindo à nossa empresa!</h2> 
+        <h2>🌳</h2>
+    </div> 
+    <div> 
+        <form class="w3-container w3-card-4 w3-light-grey w3-text-brown w3-margin" action="processar.php" method="post"> 
+            <div class="w3-row w3-section"> 
+                <div class="w3-col" style="width:50px"><i class="w3-xxlarge fa fa-user"></i></div>  <!-- Ícone de usuário -->
+                <div class="w3-rest"> 
+                    <label class="w3-text-brown"><b>Informações do Cliente</b></label>  <!-- Label para o campo de nome -->
+                        <input class="w3-input w3-border" name="nome" type="text" placeholder="Nome" required> 
+                    <label class="w3-text-brown"><b>Valor da Compra</b></label> 
+                        <input class="w3-input w3-border" name="valor_compra" type="number" step="0.01" placeholder="Valor da Compra" required> 
+                    <label class="w3-text-brown"><b>Forma de Pagamento</b></label> 
+                        <select class="w3-text-brown" id="pagamento" name="cmbPag"> <!-- Adicionei select para criar que formas de pagamento -->
+                            <option value="">Selecione uma opção</option>  <!-- Opções de pagamento -->
+                            <option value="deposito">Depósito</option> 
+                            <option value="boleto">Boleto</option> 
+                            <option value="cartaoCredito">Cartão de crédito</option> 
+                        </select>  
+                </div> 
+            </div> 
+            <button class="w3-button w3-block w3-brown w3-section w3-padding">Enviar</button>  <!-- Botão de envio -->
+    </div> 
+
+ <!--
+Comentário reflexivo:
+Analisei o código original e corrigi os desconto,
+aplicando 10% para depósito, 8% para boleto e 0% para cartão de crédito.
+Depois, calculei o valor final da compra e utilizei number_format()
+para apresentar os valores já com desconto em duas casas decimais. Também desenvolvi
+um formulário em HTML utilizando W3.CSS para facilitar a entrada dos
+dados e deixar a página mais organizada. Usei emoji de uma árvore para representar a empresa
+de madeira e adicionei um botão de voltar para a página inicial. Coloquei também um fundo de madeira
+para dar um toque visual agradável.
+-->
