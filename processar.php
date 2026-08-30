@@ -20,60 +20,82 @@
     </style>
 </head>
 <body>
-    <div class="container w3-center w3-card-4 w3-padding-64 w3-white w3-text-brown w3-xlarge">
+    <div class="container w3-center w3-card-4 w3-padding-64 w3-white w3-text-brown">
         <?php
+
+        // Funções de cálculo reutilizadas do seu projeto original
+        function calcularSubtotal($quantidade, $precoProduto) {
+            return ($quantidade) *($precoProduto);
+        }
+        function calcularPercentual($formaPagamento){ // Define o percentual de desconto com base na forma de pagamento
+            if($formaPagamento == "deposito") return 10;
+            elseif($formaPagamento == "boleto") return 8;
+            else return 0;
+        }
+        function calcularDesconto($subtotal, $percentual){
+        return $subtotal * ($percentual / 100);
+        }
+        function calcularValorFinal($subtotal, $desconto){
+        return $subtotal - $desconto;
+        }
+
+        
+
+        $produto = [ // Array de produtos com seus preços
+            ["nome"=>"Tábua de Pinus", "preco"=>35],
+            ["nome"=>"Tábua de Eucalipto", "preco"=>81],
+            ["nome"=>"Viga de Pinus", "preco"=>45]
+        ];
+
+       
+        
+        // Verifica se o formulário foi enviado via POST
+
         if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $nome = $_POST['nome'] ?? 'Cliente'; // Obtém o nome do cliente, ou usa 'Cliente' como padrão
-            $valorCompra = $_POST['valor_compra'] ?? 0; // Obtém o valor da compra, ou usa 0 como padrão
+            $telefone = $_POST['telefone'] ?? 'Não informado'; // Obtém o telefone do cliente, ou usa 'Não informado' como padrão
+            $produto = $_POST['produto'] ?? ''; // Obtém o produto selecionado
+            $nomeProduto = $_POST['produto'] ?? "" ; // Obtém o nome do produto
             $formaPagamento = $_POST['cmbPag'] ?? ''; // Obtém a forma de pagamento selecionada
+            $quantidade = $_POST['quantidade'];
+        
 
-            $desconto = 0;
-            $descricaoPagamento = "";
-
-            // Calcula o desconto com base na forma de pagamento
-            if ($formaPagamento == "cartaoCredito") {
-                $desconto = 0; // 0% de desconto para cartão
-                $descricaoPagamento = "cartão de crédito";
-            } elseif ($formaPagamento == "boleto") {
-                $desconto = $valorCompra * 0.08; // 8% para boleto
-                $descricaoPagamento = "boleto";
-            } elseif ($formaPagamento == "deposito") {
-                $desconto = $valorCompra * 0.1; // 10% para depósito
-                $descricaoPagamento = "depósito";
+           }
+           // Define o preço numérico com base no nome do produto selecionado
+            if ($nomeProduto == "Tábua de Pinus") {
+                $precoProduto = 35;
+            } elseif ($nomeProduto == "Viga de Eucalipto") {
+                $precoProduto = 81;
             } else {
-                echo "<p>Forma de pagamento inválida.</p>";
-                exit;
+                $precoProduto = 45; // Caibro de Madeira
             }
 
-            // Calcula o valor final após o desconto
-            $valorFinal = $valorCompra - $desconto;
+            // O subtotal é calculado corretamente aqui
+            $subtotal = calcularSubtotal($quantidade, $precoProduto);
             
-            // Exibindo os resultados formatados
-            echo "<p><strong>Olá $nome!</strong></p>";
-            echo "<p>Sua compra de R$ " . number_format($valorCompra, 2, ',', '.') . " foi realizada com $descricaoPagamento.</p>";
+   
+        // Executa as funções matemáticas
+        $subtotal = calcularSubtotal($quantidade, $precoProduto);
+        $percentual = calcularPercentual($formaPagamento);
+        $desconto = calcularDesconto($subtotal, $percentual);
+        $valorFinal = calcularValorFinal($subtotal, $desconto);
+        $resultadoCalculado = true;
+        
+        if ($resultadoCalculado): ?>
             
-            if ($desconto > 0) {
-                echo "<p>Seu desconto é de R$ " . number_format($desconto, 2, ',', '.') . "</p>";
-            } else {
-                echo "<p>Não há desconto.</p>";
-            }
-            
-            echo "<p><strong>Total a pagar: R$ " . number_format($valorFinal, 2, ',', '.') . "</strong></p>"; // Formata o valor final com duas casas decimais e vírgula como separador decimal
+        <div class="w3-panel w3-brown w3-leftbar w3-border-brown w3-padding-16">
+            <h3><b>Resultado do Orçamento</b></h3>
+            <br>
+            <p><b>Cliente:</b> <?php echo htmlspecialchars($nome); ?></p>
+            <p><b>Produto:</b> <?php echo $nomeProduto; ?></p>
+            <p><b>Quantidade:</b> <?php echo ($quantidade); ?></p>
+            <p><b>Subtotal:</b> R$ <?php echo number_format($subtotal, 2, ',', '.'); ?></p>
+            <p><b>Desconto aplicado:</b> <?php echo $percentual; ?>% (R$ <?php echo number_format($desconto, 2, ',', '.'); ?>)</p>
+            <h4><b>Valor Final:</b> R$ <?php echo number_format($valorFinal, 2, ',', '.'); ?></h4>
+        </div>
 
-             // Botão Voltar centralizado e abaixo
-            echo '<div class="w3-margin-top">';
-            echo '<a href="index.html" class="w3-button w3-brown w3-large">Voltar</a>';
-            echo '</div>';
-
-        } else {
-            echo "<p>Método de requisição inválido.</p>";
-            echo '<div class="w3-margin-top">';
-            echo '<a href="index.html" class="w3-button w3-brown w3-large">Voltar</a>'; 
-            echo '</div>';
-           
-        }
-        ?>
-           
+        <?php endif; ?>
+        
     </div>
 </body>
 </html>
